@@ -1,22 +1,9 @@
 /* ==========================================================================
    Versalo landing page
+   Fonts are self-hosted through next/font (see app/layout.tsx).
    Radius system: buttons and chips are pills, cards are 24px, inner
    elements 16px, inputs 12px.
    ========================================================================== */
-
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Geist";
-  src: url("assets/fonts/geist-latin.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
 
 :root {
   --bg: #f4f6fb;
@@ -36,8 +23,8 @@
   --error: #c4233f;
   --success: #0c7a52;
 
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --radius-card: 24px;
   --radius-inner: 16px;
@@ -1031,6 +1018,27 @@ h1 {
 }
 
 /* ---------- Motion ---------- */
+
+/* ---------- 404 ---------- */
+
+.not-found {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: 20px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 48px var(--gutter);
+}
+
+.not-found h1 {
+  font-size: clamp(2.25rem, 7vw, 3.25rem);
+}
+
+.not-found p {
+  color: var(--muted);
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .marquee-track {
